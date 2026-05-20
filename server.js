@@ -8,10 +8,14 @@ const Product = require("./models/Product");
 // MIDDLEWARE
 app.use(express.json());
 
-// ROUTES
+// Welcome route
 app.get("/", (req, res) => {
     res.send("Welcome to the Product API!");
 });
+
+// Mount the products route to be prefixed with /api/products
+const productRouter = require("./routes/productRoutes");
+app.use("/api/products", productRouter);
 
 // PORT
 const PORT = process.env.PORT || 3000;
